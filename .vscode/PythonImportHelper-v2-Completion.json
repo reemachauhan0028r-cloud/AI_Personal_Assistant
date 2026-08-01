@@ -1,0 +1,113 @@
+[
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "OpenAI",
+        "importPath": "openai",
+        "description": "openai",
+        "isExtraImport": true,
+        "detail": "openai",
+        "documentation": {}
+    },
+    {
+        "label": "hello_world",
+        "kind": 2,
+        "importPath": ".vscode.main",
+        "description": ".vscode.main",
+        "peekOfCode": "def hello_world():\n    return render_template(\"index.html\")\n@app.route(\"/ask\", methods=[\"POST\"])\ndef ask():\n    question = request.form.get(\"question\")\n    response = client.responses.create(\n        model=\"gpt-5.4\",\n        input=[\n                {\"role\": \"system\", \"content\": \"Act like a helpful personal assistant\"},\n                {\"role\": \"user\", \"content\": question}",
+        "detail": ".vscode.main",
+        "documentation": {}
+    },
+    {
+        "label": "ask",
+        "kind": 2,
+        "importPath": ".vscode.main",
+        "description": ".vscode.main",
+        "peekOfCode": "def ask():\n    question = request.form.get(\"question\")\n    response = client.responses.create(\n        model=\"gpt-5.4\",\n        input=[\n                {\"role\": \"system\", \"content\": \"Act like a helpful personal assistant\"},\n                {\"role\": \"user\", \"content\": question}\n            ],\n            temperature=0.7,\n            max_output_tokens=512",
+        "detail": ".vscode.main",
+        "documentation": {}
+    },
+    {
+        "label": "summarize",
+        "kind": 2,
+        "importPath": ".vscode.main",
+        "description": ".vscode.main",
+        "peekOfCode": "def summarize():\n    email_text = request.form.get(\"email\")\n    prompt = f\"summarize the following email in 2-3 sentences: {email_text}\"\n    response = client.responses.create(\n        model=\"gpt-5.4\",\n        input=[\n                {\"role\": \"system\", \"content\": \"Act like an expert email assistant\"},                \n                {\"role\": \"user\", \"content\": prompt}\n            ],\n            temperature=0.3,",
+        "detail": ".vscode.main",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": ".vscode.main",
+        "description": ".vscode.main",
+        "peekOfCode": "app = Flask(__name__)\nload_dotenv()\napi_key = os.getenv(\"OPENAI_API_KEY\")\nclient = OpenAI(api_key=api_key)\n@app.route(\"/\")\ndef hello_world():\n    return render_template(\"index.html\")\n@app.route(\"/ask\", methods=[\"POST\"])\ndef ask():\n    question = request.form.get(\"question\")",
+        "detail": ".vscode.main",
+        "documentation": {}
+    },
+    {
+        "label": "api_key",
+        "kind": 5,
+        "importPath": ".vscode.main",
+        "description": ".vscode.main",
+        "peekOfCode": "api_key = os.getenv(\"OPENAI_API_KEY\")\nclient = OpenAI(api_key=api_key)\n@app.route(\"/\")\ndef hello_world():\n    return render_template(\"index.html\")\n@app.route(\"/ask\", methods=[\"POST\"])\ndef ask():\n    question = request.form.get(\"question\")\n    response = client.responses.create(\n        model=\"gpt-5.4\",",
+        "detail": ".vscode.main",
+        "documentation": {}
+    },
+    {
+        "label": "client",
+        "kind": 5,
+        "importPath": ".vscode.main",
+        "description": ".vscode.main",
+        "peekOfCode": "client = OpenAI(api_key=api_key)\n@app.route(\"/\")\ndef hello_world():\n    return render_template(\"index.html\")\n@app.route(\"/ask\", methods=[\"POST\"])\ndef ask():\n    question = request.form.get(\"question\")\n    response = client.responses.create(\n        model=\"gpt-5.4\",\n        input=[",
+        "detail": ".vscode.main",
+        "documentation": {}
+    }
+]
